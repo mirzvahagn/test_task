@@ -1,0 +1,70 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: workitem_api
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./backend:/app
+      - backend_cache:/app/var/cache
+      - backend_logs:/app/var/log
+    environment:
+      APP_ENV: dev
+      APP_SECRET: 'change-this-secret-in-production'
+      DATABASE_URL: 'mysql://app:app@mysql:3306/test_task?serverVersion=8.0&charset=utf8mb4'
+      CORS_ALLOW_ORIGIN: '^https?://(localhost|127\\.0\\.1)(:[0-9]+)?$$'
+    networks:
+      - app-network
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-v"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: workitem_web
+    ports:
+      - "4300:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: workitem_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: test_task
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  backend_cache:
+  backend_logs:
+  mysql_data:
+
+networks:
+  app-network:
+    driver: bridge

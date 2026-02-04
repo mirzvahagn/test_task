@@ -1,0 +1,119 @@
+h1 {
+  color: #333;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.table-container {
+  width: 50%;
+  margin: 0 auto;
+
+  .controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+
+    &:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    transition: background 0.2s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  p {
+    padding: 0.3rem 0.6rem;
+  }
+
+  table {
+    width: 100%;
+
+    button {
+      margin: 0;
+    }
+
+    tr {
+      padding: 0.6rem 1rem;
+      margin-bottom: 0.5rem;
+      background: #f3f3f3;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+      &:hover {
+        background: #f3f3f3;
+      }
+
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 0.6rem 1rem;
+        margin-bottom: 0.5rem;
+        background: #f3f3f3;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+        span {
+          font-weight: 500;
+          &.done {
+            text-decoration: line-through;
+            color: green;
+          }
+          &.in_progress {
+            color: orange;
+          }
+          &.to_do {
+            color: #007bff;
+          }
+        }
+      }
+    }
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+
+    button {
+      margin: 0;
+      background: #007bff;
+      color: white;
+
+      &:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      &:not(:disabled):hover {
+        background: #0056b3;
+      }
+    }
+
+    span {
+      font-weight: 500;
+      color: #333;
+    }
+  }
+}
+
+

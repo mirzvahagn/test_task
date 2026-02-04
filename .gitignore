@@ -1,0 +1,19 @@
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+*.db
+###< symfony/framework-bundle ###

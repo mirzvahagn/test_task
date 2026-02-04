@@ -1,0 +1,42 @@
+<h1>To-do List</h1>
+
+<div class="table-container">
+  @if (!isLoader()) {
+    <div class="controls">
+      <button (click)="createTask()">Create Task</button>
+      <input 
+        type="text" 
+        placeholder="Search tasks..." 
+        [value]="searchTerm()"
+        (input)="onSearchChange($event)"
+        class="search-input"
+      />
+    </div>
+    @if (tasks().length === 0) {
+      <p>No tasks found.</p>
+    } @else {
+      <table>
+        @for (task of tasks(); track task.id) {
+          <tr>
+            <td><span>{{ task.title }}</span></td>
+            <td><span [ngClass]="task.status">{{ task.status }}</span></td>
+            <td>
+              <button (click)="editTask(task)">Edit</button>
+            </td>
+            <td>
+              <button (click)="deleteTask(task.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </table>
+      <div class="pagination">
+        <button (click)="prevPage()" [disabled]="currentPage() === 1">Previous</button>
+        <span>Page {{ currentPage() }} of {{ totalPages() }} ({{ totalItems() }} total)</span>
+        <button (click)="nextPage()" [disabled]="currentPage() === totalPages()">Next</button>
+      </div>
+    }
+  } @else {
+    <div class="loader"></div>
+  }
+</div>
+

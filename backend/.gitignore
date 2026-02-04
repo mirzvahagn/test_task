@@ -1,0 +1,12 @@
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+/phpunit.result.cache
+###< phpunit/phpunit ###
+
+.env.local
+.env.*.local
+*.db
+var/
+vendor/
+composer.lock.bak
